@@ -1,0 +1,54 @@
+<header class="bg-gray-900/90 backdrop-blur-lg text-white shadow-xl sticky top-0 z-50 border-b border-gray-800">
+  <nav class="container mx-auto flex flex-col sm:flex-row justify-between items-center p-4 gap-4 sm:gap-0">
+    <!-- Logo -->
+    <div class="text-2xl font-extrabold">
+      <a
+        [routerLink]="['/']"
+        class="text-white hover:text-cyan-400 transition-colors duration-300 drop-shadow-[0_2px_2px_rgba(0,255,255,0.5)]"
+      >
+        Equipos
+      </a>
+    </div>
+    
+    <!-- Buscador -->
+    <form class="flex items-center w-full sm:w-auto gap-2" (submit)="onSearch()">
+      <input
+        type="text"
+        placeholder="Buscar jugador"
+        name="nameJugador"
+        [(ngModel)]="nameJugador"
+        class="px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-400 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all duration-300 w-full sm:w-64"
+      />
+      <button
+        type="submit"
+        class="px-4 py-2 bg-cyan-500 text-white font-semibold rounded-lg hover:bg-cyan-600 transition-colors duration-300 shadow-md"
+      >
+        Buscar
+      </button>
+    </form>
+
+    <!-- Selector de equipo -->
+    <div class="relative w-full sm:w-auto">
+      <select
+        (change)="onChange($event)"
+        class="appearance-none w-full sm:w-auto bg-gray-800 border border-gray-700 text-white px-4 py-2 pr-8 rounded-lg focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all duration-300 cursor-pointer hover:bg-gray-700"
+      >
+        <option disabled selected class="text-gray-400 bg-gray-800">
+          -- Seleccione un equipo --
+        </option>
+        @for (equipo of equipos; track $index) {
+        <option [value]="equipo.idEquipo" class="bg-gray-800 text-white">
+          {{ equipo.nombre }}
+        </option>
+        }
+      </select>
+      <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+        <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+          <path
+            d="M5.516 7.548c.436-.446 1.043-.481 1.576 0L10 10.405l2.908-2.857c.533-.481 1.141-.446 1.574 0 .436.445.408 1.197 0 1.615l-3.712 3.648c-.27.268-.63.402-.99.402s-.72-.134-.99-.402L5.516 9.163c-.408-.418-.436-1.17 0-1.615z"
+          />
+        </svg>
+      </div>
+    </div>
+  </nav>
+</header>

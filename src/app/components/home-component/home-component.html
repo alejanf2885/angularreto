@@ -1,0 +1,49 @@
+<div
+  class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-100 via-white to-blue-200 p-6"
+>
+  <div
+    class="bg-white shadow-2xl rounded-3xl p-8 w-full max-w-md text-center border border-blue-100"
+  >
+    <h1 class="text-3xl font-semibold text-gray-800 mb-8">📁 Subir Archivo</h1>
+   
+
+
+    <label
+      for="fileInput"
+      class="flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-blue-400 rounded-2xl cursor-pointer bg-blue-50 hover:bg-blue-100 hover:border-blue-500 transition-all duration-300"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-14 w-14 text-blue-500 mb-3 transition-transform duration-300 group-hover:scale-110"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M3 15a4 4 0 0 1 4-4h1m0 0l3-3m-3 3l3 3m6-3h1a4 4 0 0 1 4 4m-5 4H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"
+        />
+      </svg>
+      <span class="text-blue-600 font-semibold text-lg">Haz clic para subir un archivo</span>
+      <span class="text-sm text-gray-500 mt-1">o arrástralo aquí</span>
+      <input id="fileInput" type="file" class="hidden" (change)="onFileSelected($event)" />
+    </label>
+
+    <div class="mt-6">
+      <p class="text-sm text-gray-500">Nombre del archivo seleccionado:</p>
+      <p class="font-medium text-gray-800 mt-1">
+        {{ archivoSeleccionado?.name || 'Ninguno' }}
+      </p>
+    </div>
+
+    <button
+      class="mt-8 w-full bg-blue-500 hover:cursor-pointer hover:bg-blue-600 text-white font-semibold py-3 rounded-xl shadow-md transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+      [disabled]="!archivoSeleccionado"
+      (click)="enviarArchivo()"
+    >
+      Enviar
+    </button>
+  </div>
+</div>
